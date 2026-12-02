@@ -1,710 +1,786 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Lands in Brazil — Land you can verify before you buy</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Newsreader:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
-    <script src="https://www.google.com/recaptcha/api.js?render=6Le0sZksAAAAAN3J6ouJr80iWV5FTGbw1nBLxYXF"></script>
-    <style>
-        :root {
-            --bg: #f1ead8; /* Sophisticated Cream/Beige */
-            --ink: #1d2a22; /* Dark Forest */
-            --muted: #5e6b61; /* Darker muted green */
-            --forest: #101c13; /* Even darker green */
-            --gold: #b9831f; /* Gold accent */
-            --line: #d1c8b7; /* Lighter line for cream background */
-            --card: #e8e0d1; /* Slightly darker cream for cards */
-            --on-forest: #f1ead8;
-            --transition: all .6s cubic-bezier(.16,1,.3,1);
-        }
-        html { scroll-behavior: smooth; }
-        body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.6 "Newsreader", serif; }
-        h1, h2, h3, .sans { font-family: "Familjen Grotesk", sans-serif; letter-spacing: -0.01em; }
-        a { color: inherit; text-decoration: none; transition: var(--transition); }
-        .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Camamu Baía & Empreendimento Pedra Rasa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  /* Layout concept: Editorial warm tropical dark mode with clear glowing accents */
+  :root {
+    --bg-primary: #0f1410;
+    --bg-secondary: #17201a;
+    --bg-card: #1e2c22;
+    --bg-card-hover: #26382b;
+    --accent: #22c55e;
+    --accent-light: #4ade80;
+    --accent-glow: rgba(34, 197, 94, 0.25);
+    --gold: #eab308;
+    --text-main: #f0fdf4;
+    --text-muted: #94a3b8;
+    --text-sub: #cbd5e1;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --border-accent: rgba(34, 197, 94, 0.4);
+    --shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
 
-        /* Header Premium */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 10;
-            background: rgba(20, 28, 23, 0.6);
-            backdrop-filter: blur(15px);
-            border-bottom: 1px solid transparent;
-            padding: 15px 0;
-            transition: var(--transition);
-        }
-        header.scrolled {
-            background: rgba(20, 28, 23, 0.98);
-            border-bottom-color: var(--line);
-        }
-        header, header nav { color: var(--on-forest); }
-        header .wrap {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 60px;
-        }
-        .logo {
-            font: 700 24px "Playfair Display", serif;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--gold);
-            text-decoration: none;
-        }
-        .logo:hover { color: var(--ink); }
+    --font-heading: 'Playfair Display', serif;
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+  }
 
-        /* Language Selector Styling */
-        #language-selector {
-            background: transparent;
-            color: var(--on-forest);
-            border: 1px solid var(--on-forest);
-            padding: 8px 12px;
-            border-radius: 4px;
-            font-family: "Lato", sans-serif;
-            font-size: 14px;
-            cursor: pointer;
-            margin-right: 15px;
-            transition: var(--transition);
-            outline: none;
-        }
-        #language-selector:hover { border-color: var(--gold); }
-        #language-selector option { background: var(--forest); color: var(--on-forest); }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --accent: #16a34a;
+      --accent-light: #22c55e;
+      --accent-glow: rgba(22, 163, 74, 0.15);
+      --gold: #ca8a04;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-sub: #334155;
+      --border-color: rgba(0, 0, 0, 0.08);
+      --border-accent: rgba(22, 163, 74, 0.3);
+      --shadow: 0 10px 30px -10px rgba(0,0,0,0.08);
+      color-scheme: light;
+    }
+  }
 
-        .btn {
-            display: inline-block;
-            background: var(--gold);
-            color: #1d1a10;
-            font: 700 15px "Lato", sans-serif;
-            padding: 12px 24px;
-            border-radius: 4px;
-            text-decoration: none;
-            border: 0;
-            cursor: pointer;
-            transition: var(--transition);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-        }
-        .btn:hover {
-            background: #b88d37;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-        }
+  :root[data-theme="dark"] {
+    --bg-primary: #0f1410;
+    --bg-secondary: #17201a;
+    --bg-card: #1e2c22;
+    --bg-card-hover: #26382b;
+    --accent: #22c55e;
+    --accent-light: #4ade80;
+    --accent-glow: rgba(34, 197, 94, 0.25);
+    --gold: #eab308;
+    --text-main: #f0fdf4;
+    --text-muted: #94a3b8;
+    --text-sub: #cbd5e1;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --border-accent: rgba(34, 197, 94, 0.4);
+    --shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+    color-scheme: dark;
+  }
 
-        /* Animações de Scroll Refinadas */
-        .reveal-up, .reveal-left, .reveal-right {
-            opacity: 1; /* Alterado de 0 para 1 para garantir visibilidade */
-            transition: opacity 0.7s cubic-bezier(.16,1,.3,1), transform 0.7s cubic-bezier(.16,1,.3,1);
-        }
-        .reveal-up { transform: translateY(0); } /* Alterado para 0 */
-        .reveal-left { transform: translateX(0); } /* Alterado para 0 */
-        .reveal-right { transform: translateX(0); } /* Alterado para 0 */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-        .reveal-up.visible, .reveal-left.visible, .reveal-right.visible {
-            opacity: 1;
-            transform: translate(0, 0);
-        }
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
 
-        /* Hero Section */
-        .hero {
-            display: grid;
-            grid-template-columns: 1.1fr 1fr;
-            gap: 40px;
-            align-items: center;
-            padding: 100px 22px;
-            min-height: auto; /* Alterado para auto */
-            position: relative;
-            overflow: visible; /* Alterado de hidden para visible */
-        }
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.3);
-            z-index: 1;
-        }
-        .hero-video-bg {
-            position: absolute;
-            top: 50%; left: 50%;
-            width: 100%; height: 100%;
-            object-fit: cover;
-            transform: translate(-50%, -50%);
-            z-index: 0;
-        }
-        .hero > div { z-index: 2; }
-        h1 { font-size: clamp(48px, 6vw, 72px); line-height: 0.95; margin-bottom: 24px; }
-        .lead { font-size: 22px; color: var(--muted); max-width: 32em; margin-bottom: 40px; }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 100;
+    background: var(--bg-primary);
+  }
 
-        /* Carousel (Advanced UI) */
-        .car {
-            position: relative;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
-            aspect-ratio: 4/3;
-            background: var(--card);
-        }
-        .vp { width: 100%; height: 100%; position: relative; }
-        .track {
-            display: flex;
-            width: 100%;
-            height: 100%;
-            transition: transform .7s cubic-bezier(.16,1,.3,1);
-        }
-        .slide { flex: 0 0 100%; height: 100%; }
-        .slide img, .slide video { width: 100%; height: 100%; object-fit: cover; }
-        .nav {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(0,0,0,0.3);
-            border: 0;
-            padding: 15px;
-            cursor: pointer;
-            color: white;
-            border-radius: 50%;
-            width: 44px; height: 44px;
-            display: flex; justify-content: center; align-items: center;
-            font-size: 20px;
-            transition: var(--transition);
-            z-index: 5;
-        }
-        .nav:hover { background: var(--gold); color: var(--bg); }
-        .prev { left: 15px; }
-        .next { right: 15px; }
-        .dots {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 10px;
-            z-index: 5;
-        }
-        .dots button {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.4);
-            border: 0;
-            cursor: pointer;
-            transition: var(--transition);
-            padding: 0;
-        }
-        .dots button[aria-current="true"] { background: var(--gold); }
-        .dots button:hover { background: rgba(255,255,255,0.8); }
+  header {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 99;
+    background: var(--bg-primary);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
 
-        /* Seções de Conteúdo */
-        section { padding: 100px 0; }
-        section.band { background: var(--forest); color: var(--on-forest); }
-        section.band h2 { color: var(--on-forest); }
-        section.band p.sub { color: var(--on-forest); opacity: .85; }
-        section.band .steps h3 { color: var(--on-forest); }
-        section.band .steps p { color: var(--on-forest); opacity: .82; }
-        h2 { font-size: clamp(36px, 4vw, 54px); line-height: 1.1; margin-bottom: 20px; text-align: center; color: var(--ink); }
-        p.sub { font-size: 20px; color: var(--muted); max-width: 42em; margin: 0 auto 60px auto; text-align: center; }
+  .logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-light);
+    display: flex;
+    align-items: center;
+    gap: 0.5r em;
+  }
 
-        .grid3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 40px;
-        }
-        .card {
-            background: var(--card);
-            padding: 40px;
-            border-radius: 12px;
-            border: 1px solid var(--line);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            transition: var(--transition);
-        }
-        .card:hover { transform: translateY(-8px); border-color: var(--gold); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
-        .card h3 { font-size: 26px; margin-top: 0; color: var(--gold); margin-bottom: 15px; }
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
 
-        .steps {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 50px;
-            counter-reset: step-counter;
-        }
-        .steps > div {
-            position: relative;
-            padding-top: 60px;
-            text-align: center;
-        }
-        .steps > div::before {
-            content: counter(step-counter);
-            counter-increment: step-counter;
-            position: absolute;
-            left: 50%;
-            top: 0;
-            transform: translateX(-50%);
-            background: var(--gold);
-            color: var(--bg);
-            border-radius: 50%;
-            width: 44px;
-            height: 44px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: "Playfair Display", serif;
-            font-weight: 700;
-            font-size: 20px;
-        }
-        .steps h3 { margin-bottom: 10px; }
+  .nav-links a {
+    color: var(--text-sub);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+  }
 
-        .facts {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 40px;
-        }
+  .nav-links a:hover {
+    color: var(--accent-light);
+  }
 
-        /* Form Estilo Premium */
-        .contact {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
-            align-items: center;
-        }
-        form {
-            display: grid;
-            gap: 24px;
-            background: var(--card);
-            padding: 50px;
-            border-radius: 12px;
-            border: 1px solid var(--line);
-        }
-        label {
-            display: block;
-            font-size: 15px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--muted);
-            margin-bottom: 8px;
-        }
-        input, textarea, select {
-            width: 100%;
-            padding: 16px;
-            background: var(--bg);
-            border: 1px solid var(--line);
-            color: var(--ink);
-            transition: var(--transition);
-            border-radius: 6px;
-            font-family: "Lato", sans-serif;
-            box-sizing: border-box;
-        }
-        input:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(217, 164, 65, 0.2); }
-        textarea { min-height: 140px; resize: vertical; }
+  .theme-toggle {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
 
-        /* Footer */
-        footer {
-            background: var(--forest);
-            color: var(--on-forest);
-            padding: 60px 0;
-            text-align: center;
-            border-top: 1px solid var(--line);
-        }
-        .social {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-        .social a {
-            color: var(--on-forest);
-            font-size: 24px;
-            transition: var(--transition);
-        }
-        .social a:hover { color: var(--gold); transform: translateY(-3px); }
-        .copyright { color: var(--on-forest); opacity: .75; font-size: 14px; }
+  .theme-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
 
-        @media (max-width: 900px) {
-            .hero { grid-template-columns: 1fr; padding: 60px 22px; text-align: center; }
-            .hero > div:last-child { order: -1; margin-bottom: 40px; }
-            .lead { margin-left: auto; margin-right: auto; }
-            .contact { grid-template-columns: 1fr; gap: 40px; }
-            h2, p.sub { text-align: left; }
-            p.sub { margin-left: 0; }
-        }
-        @media (max-width: 600px) {
-            .hero { min-height: 50vh; padding: 20px 16px; }
-            .car { aspect-ratio: 16/9; margin-top: 20px; }
-        }
-        @media (max-width: 480px) {
-            .wrap { padding: 0 16px; }
-            section { padding: 70px 0; }
-            form { padding: 30px 20px; }
-        }
-    </style>
+  .hero {
+    padding: 5rem 1rem 3rem;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-accent);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-light);
+    margin-bottom: 1.5rem;
+    box-shadow: 0 0 15px var(--accent-glow);
+  }
+
+  .hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    text-wrap: balance;
+  }
+
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .cta-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 0.8rem 1.8rem;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 14px var(--accent-glow);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-light);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    background: var(--bg-card-hover);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+
+  .section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+    font-size: 1.05rem;
+  }
+
+  /* Map & Distance Section */
+  .distance-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin-bottom: 4rem;
+    box-shadow: var(--shadow);
+  }
+
+  @media(max-width: 768px) {
+    .distance-grid {
+      grid-template-columns: 1fr;
+      padding: 1.5rem;
+    }
+  }
+
+  .distance-info h3 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: var(--accent-light);
+  }
+
+  .distance-info p {
+    color: var(--text-sub);
+    margin-bottom: 1.5rem;
+  }
+
+  .route-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+  }
+
+  .route-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    background: var(--bg-card);
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+  }
+
+  .route-icon {
+    background: var(--accent-glow);
+    color: var(--accent-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .route-details h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+
+  .route-details span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .map-visual-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .map-metric {
+    font-size: 3rem;
+    font-family: var(--font-heading);
+    color: var(--accent-light);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .map-metric-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+
+  .map-pins {
+    display: flex;
+    justify-content: space-around;
+    margin: 2rem 0;
+    position: relative;
+  }
+
+  .map-pins::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 20%;
+    right: 20%;
+    height: 2px;
+    border-top: 2px dashed var(--accent);
+    z-index: 1;
+  }
+
+  .pin-node {
+    background: var(--bg-secondary);
+    border: 2px solid var(--accent);
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+
+  .pin-node i {
+    color: var(--accent-light);
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+    display: block;
+  }
+
+  .pin-node span {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  /* Gallery Grid */
+  .gallery-filters {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-sub);
+    padding: 0.6rem 1.2rem;
+    border-radius: 30px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .gallery-card {
+    background: var(--bg-card);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .gallery-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+
+  .gallery-img-wrap {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gallery-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .gallery-card:hover .gallery-img-wrap img {
+    transform: scale(1.05);
+  }
+
+  .gallery-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(15, 20, 16, 0.85);
+    backdrop-filter: blur(5px);
+    color: var(--accent-light);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid var(--border-accent);
+  }
+
+  .gallery-content {
+    padding: 1.5rem;
+  }
+
+  .gallery-content h3 {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .gallery-content p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  /* Status Banner */
+  .status-banner {
+    background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
+    border: 1px solid var(--border-accent);
+    border-radius: 16px;
+    padding: 2.5rem;
+    text-align: center;
+    margin-bottom: 4rem;
+    box-shadow: var(--shadow);
+  }
+
+  .status-banner h3 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--accent-light);
+  }
+
+  .status-banner p {
+    color: var(--text-sub);
+    max-width: 700px;
+    margin: 0 auto 1.5rem;
+    font-size: 1.05rem;
+  }
+
+  footer {
+    border-top: 1px solid var(--border-color);
+    padding: 2.5rem 1rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+</style>
 </head>
 <body>
-    <header>
-        <div class="wrap">
-            <a class="logo" href="#top">Lands in Brazil</a>
-            <nav>
-                <select id="language-selector">
-                    <option value="en">English</option>
-                    <option value="pt">Português</option>
-                    <option value="fr">Français</option>
-                    <option value="es">Español</option>
-                </select>
-                <a class="btn" href="#contact" data-i18n="contact-btn">Contact Us</a>
-            </nav>
-        </div>
-    </header>
 
-    <main id="top">
-        <section class="hero reveal-up">
-            <video autoplay muted loop playsinline class="hero-video-bg">
-                <source src="./web/VINICIUS.mp4" type="video/mp4">
-            </video>
-            <div class="wrap">
-                <div class="reveal-left">
-                    <h1 data-i18n="hero-h1">Brazilian land, mapped and checked before you commit.</h1>
-                    <p class="lead" data-i18n="hero-lead">We help international buyers find rural and development land in Brazil — with location, boundaries and documents laid out clearly.</p>
-                    <a class="btn" href="#contact" data-i18n="hero-btn">Request a land briefing</a>
-                </div>
-                <div class="car reveal-right" role="region" aria-label="Property images" tabindex="0">
-                    <div class="vp">
-                <div class="track">
-                    <div class="slide"><video autoplay muted loop playsinline src="./web/VINICIUS.mp4"></video></div>
-                    <div class="slide"><img src="./web/img/Localizaciongeneral.webp" alt="Detailed map of the property's general location"></div>
-                    <div class="slide"><img src="./web/img/Mapaemplazamiento.webp" alt="Close-up map of the property site"></div>
-                    <div class="slide"><img src="./web/img/Perimetro.webp" alt="Map showing the property's perimeter boundaries"></div>
-                    <div class="slide"><img src="./web/img/WhatsApp Image 2026-11-14 at 17.45.50.jpeg" alt="Land property gallery image"></div>
-                    <div class="slide"><img src="./web/img/WhatsApp Image 2026-11-14 at 17.45.51 (1).jpeg" alt="Land property gallery image"></div>
-                    <div class="slide"><img src="./web/img/WhatsApp Image 2026-11-14 at 17.45.51 (2).jpeg" alt="Land property gallery image"></div>
-                    <div class="slide"><img src="./web/img/WhatsApp Image 2026-11-14 at 17.45.51 (3).jpeg" alt="Land property gallery image"></div>
-                    <div class="slide"><img src="./web/img/WhatsApp Image 2026-11-14 at 17.45.51.jpeg" alt="Land property gallery image"></div>
-                </div>
-                <button class="nav prev" aria-label="Previous image" onclick="go(-1)">&#10094;</button>
-                <button class="nav next" aria-label="Next image" onclick="go(1)">&#10095;</button>
-            </div>
-            <div class="dots">
-                <button aria-current="true"></button><button></button><button></button><button></button><button></button><button></button><button></button><button></button><button></button><button></button><button></button><button></button><button></button>
-            </div>
-        </div>
+<header>
+  <div class="logo">
+    <i class="fa-solid fa-compass-drafting"></i> Pedra Rasa & Camamu
+  </div>
+  <div class="nav-links">
+    <a href="#distancia">Distância & Localização</a>
+    <a href="#galeria">Galeria & Cultura</a>
+    <a href="#projeto">O Site do Empreendimento</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Alternar Tema">
+      <i class="fa-solid fa-moon" id="themeIcon"></i>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-badge">
+      <i class="fa-solid fa-location-dot"></i> Baía de Camamu — Bahia
     </div>
+    <h1>Empreendimento Pedra Rasa & Vila Histórica</h1>
+    <p>Conectando o charme rústico da Vila Pedra Rasa e sua Igreja de referência ao novo marco de cultura, arte, comércio e desenvolvimento sustentável na deslumbrante região de Camamu.</p>
+    <div class="cta-group">
+      <a href="#distancia" class="btn btn-primary">
+        <i class="fa-solid fa-map-location-dot"></i> Ver Mapa e Distância
+      </a>
+      <a href="#galeria" class="btn btn-secondary">
+        <i class="fa-solid fa-images"></i> Explorar Galeria Visual
+      </a>
+    </div>
+  </section>
 
-        <section class="reveal-up">
-            <div class="wrap">
-                <h2 data-i18n="h2-views">Every property comes with three views.</h2>
-                <p class="sub" data-i18n="p-views-sub">Before you speak to anyone, you can see where the land is, how it sits on the map and exactly where it ends.</p>
-                <div class="grid3">
-                    <div class="card reveal-up">
-                        <h3 data-i18n="card1-h3">General location</h3>
-                        <p data-i18n="card1-p">The coast and towns around the land, with the property area outlined.</p>
-                    </div>
-                    <div class="card reveal-up" style="transition-delay: 0.1s;">
-                        <h3 data-i18n="card2-h3">Site map</h3>
-                        <p data-i18n="card2-p">Close-up of the plot among the forest, river and neighbouring land.</p>
-                    </div>
-                    <div class="card reveal-up" style="transition-delay: 0.2s;">
-                        <h3 data-i18n="card3-h3">Perimeter</h3>
-                        <p data-i18n="card3-p">Boundary points with the measured length of each side.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <div class="container">
+    <!-- MAPA E DISTANCIA -->
+    <section id="distancia">
+      <h2 class="section-title">Localização & Distância</h2>
+      <p class="section-subtitle">Acesso estratégico entre a tradicional Vila Pedra Rasa e o novo Empreendimento</p>
 
-        <section class="band reveal-up">
-            <div class="wrap">
-                <h2 data-i18n="h2-process">From first message to a decision you understand.</h2>
-                <p class="sub" data-i18n="p-process-sub">A short, clear process. You always know what comes next.</p>
-                <div class="steps">
-                    <div class="reveal-up">
-                        <h3 data-i18n="step1-h3">Tell us your project</h3>
-                        <p data-i18n="step1-p">Farm, retreat, development or investment — and your budget and region.</p>
-                    </div>
-                    <div class="reveal-up" style="transition-delay: 0.1s;">
-                        <h3 data-i18n="step2-h3">Receive options</h3>
-                        <p data-i18n="step2-p">Plots that fit, each with location, site map and perimeter.</p>
-                    </div>
-                    <div class="reveal-up" style="transition-delay: 0.2s;">
-                        <h3 data-i18n="step3-h3">Verify the land</h3>
-                        <p data-i18n="step3-p">Documents, boundaries and local requirements reviewed with you.</p>
-                    </div>
-                    <div class="reveal-up" style="transition-delay: 0.3s;">
-                        <h3 data-i18n="step4-h3">Decide with confidence</h3>
-                        <p data-i18n="step4-p">We stay with you through the purchase and the first steps on site.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <div class="distance-grid">
+        <div class="distance-info">
+          <h3>Conexão Estratégica na Costa Baiana</h3>
+          <p>O empreendimento está situado em uma localização privilegiada na região de Camamu (14°02'31.0"S 39°03'37.0"W), estando a poucos minutos da acolhedora <strong>Vila Pedra Rasa</strong> e sua histórica igreja de referência.</p>
 
-        <section class="reveal-up">
-            <div class="wrap">
-                <h2 data-i18n="h2-why">Buying abroad is easier with someone on the ground.</h2>
-                <p class="sub" data-i18n="p-why-sub">Brazil is large and every region works differently. We keep it simple.</p>
-                <div class="facts grid3">
-                    <div class="card reveal-up">
-                        <h3 data-i18n="fact1-h3">Clear information</h3>
-                        <p data-i18n="fact1-p">Plain-language summaries, not a stack of unexplained files.</p>
-                    </div>
-                    <div class="card reveal-up" style="transition-delay: 0.1s;">
-                        <h3 data-i18n="fact2-h3">Local knowledge</h3>
-                        <p data-i18n="fact2-p">Access, climate, soil and neighbouring land, explained for your goals.</p>
-                    </div>
-                    <div class="card reveal-up" style="transition-delay: 0.2s;">
-                        <h3 data-i18n="fact3-h3">Your language</h3>
-                        <p data-i18n="fact3-p">Communication in English, Spanish or French, whichever you prefer.</p>
-                    </div>
-                    <div class="card reveal-up" style="transition-delay: 0.3s;">
-                        <h3 data-i18n="fact4-h3">Support after purchase</h3>
-                        <p data-i18n="fact4-p">Help with the next step, from site visits to starting your project.</p>
-                    </div>
-                </div>
+          <div class="route-steps">
+            <div class="route-step">
+              <div class="route-icon"><i class="fa-solid fa-church"></i></div>
+              <div class="route-details">
+                <h4>Ponto de Partida: Vila Pedra Rasa</h4>
+                <span>Referência na Igreja local (-14.035443, -39.067172)</span>
+              </div>
             </div>
-        </section>
+            <div class="route-step">
+              <div class="route-icon"><i class="fa-solid fa-route"></i></div>
+              <div class="route-details">
+                <h4>Trajeto Cênico e Acessível</h4>
+                <span>Caminho integrado à natureza exuberante da região</span>
+              </div>
+            </div>
+            <div class="route-step">
+              <div class="route-icon"><i class="fa-solid fa-building-flag"></i></div>
+              <div class="route-details">
+                <h4>Destino: Empreendimento Pedra Rasa</h4>
+                <span>Coordenadas exatas (-14.041953, -39.060267)</span>
+              </div>
+            </div>
+          </div>
 
-        <section id="contact" class="band reveal-up">
-            <div class="wrap contact">
-                <div class="reveal-left">
-                    <h2 data-i18n="h2-contact">Tell us what you are looking for.</h2>
-                    <p class="sub" style="text-align: left;" data-i18n="p-contact-sub">Share your project details and requirements. We will reply promptly with a first set of curated options.</p>
-                </div>
-                <form id="form-consulta" class="reveal-right">
-                    <input type="hidden" id="g-recaptcha-response" name="g-recaptcha-response">
-                    <div>
-                        <label for="nombre" data-i18n="label-name">Name</label>
-                        <input type="text" name="nombre" id="nombre" placeholder="Your full name" required>
-                    </div>
-                    <div>
-                        <label for="email" data-i18n="label-email">Email</label>
-                        <input type="email" name="email" id="email" placeholder="email@example.com" required>
-                    </div>
-                    <div>
-                        <label for="mensaje" data-i18n="label-message">Message</label>
-                        <textarea name="mensaje" id="mensaje" placeholder="Tell us about your project, budget, and preferred region..."></textarea>
-                    </div>
-                    <button type="button" class="btn" id="btn" onclick="enviarFormulario()" data-i18n="send-btn">Send request</button>
-                    <div id="ok" style="display:none;margin-top:20px;color:var(--gold);font-weight:700;text-align:center;" data-i18n="success-msg">Thank you! Your request has been sent.</div>
-                </form>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="wrap">
-            <div class="social">
-                <a href="https://www.instagram.com/landsinbrazil/" target="_blank" aria-label="Instagram">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-                </a>
-            </div>
-            <p class="copyright">© 2026 Lands in Brazil. All rights reserved.</p>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="https://www.google.com/maps/place/14%C2%B002'31.0%22S+39%C2%B003'37.0%22W/@-14.041953,-39.060267,17z" target="_blank" class="btn btn-secondary" style="font-size: 0.9rem; padding: 0.6rem 1.2rem;">
+              <i class="fa-solid fa-external-link-alt"></i> Abrir Empreendimento no Maps
+            </a>
+            <a href="https://www.google.com/maps/place/Pedra+Rasa/@-14.0354436,-39.0671723,16.58z" target="_blank" class="btn btn-secondary" style="font-size: 0.9rem; padding: 0.6rem 1.2rem;">
+              <i class="fa-solid fa-external-link-alt"></i> Abrir Vila Pedra Rasa no Maps
+            </a>
+          </div>
         </div>
-    </footer>
 
-    <script>
-        const translations = {
-            'en': {
-                'hero-h1': 'Brazilian land, mapped and checked before you commit.',
-                'hero-lead': 'We help international buyers find rural and development land in Brazil — with location, boundaries and documents laid out clearly.',
-                'hero-btn': 'Request a land briefing',
-                'contact-btn': 'Contact Us',
-                'h2-views': 'Every property comes with three views.',
-                'p-views-sub': 'Before you speak to anyone, you can see where the land is, how it sits on the map and exactly where it ends.',
-                'card1-h3': 'General location', 'card1-p': 'The coast and towns around the land, with the property area outlined.',
-                'card2-h3': 'Site map', 'card2-p': 'Close-up of the plot among the forest, river and neighbouring land.',
-                'card3-h3': 'Perimeter', 'card3-p': 'Boundary points with the measured length of each side.',
-                'h2-process': 'From first message to a decision you understand.',
-                'p-process-sub': 'A short, clear process. You always know what comes next.',
-                'step1-h3': 'Tell us your project', 'step1-p': 'Farm, retreat, development or investment — and your budget and region.',
-                'step2-h3': 'Receive options', 'step2-p': 'Plots that fit, each with location, site map and perimeter.',
-                'step3-h3': 'Verify the land', 'step3-p': 'Documents, boundaries and local requirements reviewed with you.',
-                'step4-h3': 'Decide with confidence', 'step4-p': 'We stay with you through the purchase and the first steps on site.',
-                'h2-why': 'Buying abroad is easier with someone on the ground.',
-                'p-why-sub': 'Brazil is large and every region works differently. We keep it simple.',
-                'fact1-h3': 'Clear information', 'fact1-p': 'Plain-language summaries, not a stack of unexplained files.',
-                'fact2-h3': 'Local knowledge', 'fact2-p': 'Access, climate, soil and neighbouring land, explained for your goals.',
-                'fact3-h3': 'Your language', 'fact3-p': 'Communication in English, Spanish or French, whichever you prefer.',
-                'fact4-h3': 'Support after purchase', 'fact4-p': 'Help with the next step, from site visits to starting your project.',
-                'h2-contact': 'Tell us what you are looking for.',
-                'p-contact-sub': 'Share your project details and requirements. We will reply promptly with a first set of curated options.',
-                'label-name': 'Name', 'label-email': 'Email', 'label-message': 'Message',
-                'send-btn': 'Send request', 'success-msg': 'Thank you! Your request has been sent.'
-            },
-            'pt': {
-                'hero-h1': 'Terrenos no Brasil, mapeados e verificados antes de você comprar.',
-                'hero-lead': 'Ajudamos compradores internacionais a encontrar terras rurais e para desenvolvimento no Brasil — com localização, limites e documentos claramente apresentados.',
-                'hero-btn': 'Solicite uma consultoria',
-                'contact-btn': 'Contate-nos',
-                'h2-views': 'Cada propriedade vem com três visões.',
-                'p-views-sub': 'Antes de falar com alguém, você pode ver onde a terra está, como ela se situa no mapa e exatamente onde termina.',
-                'card1-h3': 'Localização geral', 'card1-p': 'A costa e as cidades ao redor do terreno, com a área da propriedade delineada.',
-                'card2-h3': 'Mapa do local', 'card2-p': 'Vista aproximada do lote entre a floresta, o rio e as terras vizinhas.',
-                'card3-h3': 'Perímetro', 'card3-p': 'Pontos de limite com o comprimento medido de cada lado.',
-                'h2-process': 'Do primeiro contato a uma decisão que você entende.',
-                'p-process-sub': 'Um processo curto e claro. Você sempre sabe o que vem a seguir.',
-                'step1-h3': 'Conte-nos seu projeto', 'step1-p': 'Fazenda, retiro, empreendimento ou investimento — seu orçamento e região.',
-                'step2-h3': 'Receba opções', 'step2-p': 'Terrenos que se encaixam, cada um com localização, mapa e perímetro.',
-                'step3-h3': 'Verifique a terra', 'step3-p': 'Documentos, limites e requisitos locais revisados com você.',
-                'step4-h3': 'Decida com confiança', 'step4-p': 'Ficamos com você durante a compra e os primeiros passos no local.',
-                'h2-why': 'Comprar no exterior é mais fácil com suporte local.',
-                'p-why-sub': 'O Brasil é grande e cada região funciona de forma diferente. Mantemos a simplicidade.',
-                'fact1-h3': 'Informação clara', 'fact1-p': 'Resumos em linguagem simples, não uma pilha de arquivos inexplicáveis.',
-                'fact2-h3': 'Conhecimento local', 'fact2-p': 'Acesso, clima, solo e terras vizinhas, explicados para seus objetivos.',
-                'fact3-h3': 'Seu idioma', 'fact3-p': 'Comunicação em inglês, espanhol ou francês, o que você preferir.',
-                'fact4-h3': 'Suporte pós-venda', 'fact4-p': 'Ajuda com o próximo passo, desde visitas ao local até o início do projeto.',
-                'h2-contact': 'Diga-nos o que você está procurando.',
-                'p-contact-sub': 'Compartilhe os detalhes e requisitos do seu projeto. Responderemos prontamente.',
-                'label-name': 'Nome', 'label-email': 'E-mail', 'label-message': 'Mensagem',
-                'send-btn': 'Enviar pedido', 'success-msg': 'Obrigado! Seu pedido foi enviado.'
-            },
-            'fr': {
-                'hero-h1': 'Terrains au Brésil, cartographiés et vérifiés avant votre engagement.',
-                'hero-lead': 'Nous aidons les acheteurs internationaux à trouver des terres rurales et de développement au Brésil — avec emplacement, limites et documents clairement présentés.',
-                'hero-btn': 'Demander une consultation',
-                'contact-btn': 'Contactez-nous',
-                'h2-views': 'Chaque propriété est accompagnée de trois vues.',
-                'p-views-sub': 'Avant de parler à quiconque, vous pouvez voir où se trouve le terrain, comment il se situe sur la carte et exactement où il se termine.',
-                'card1-h3': 'Emplacement général', 'card1-p': 'La côte et les villes autour du terrain, avec la zone de la propriété délimitée.',
-                'card2-h3': 'Plan du site', 'card2-p': 'Gros plan de la parcelle parmi la forêt, la rivière et les terres voisines.',
-                'card3-h3': 'Périmètre', 'card3-p': 'Points limites avec la longueur mesurée de chaque côté.',
-                'h2-process': 'Du premier message à une décision que vous comprenez.',
-                'p-process-sub': 'Un processus court et clair. Vous savez toujours ce qui vient ensuite.',
-                'step1-h3': 'Décrivez votre projet', 'step1-p': 'Ferme, retraite, développement ou investissement — votre budget et région.',
-                'step2-h3': 'Recevez des options', 'step2-p': 'Des parcelles qui correspondent, chacune avec emplacement, plan et périmètre.',
-                'step3-h3': 'Vérifiez le terrain', 'step3-p': 'Documents, limites et exigences locales examinés avec vous.',
-                'step4-h3': 'Décidez en confiance', 'step4-p': 'Nous restons avec vous pendant l\'achat et les premières étapes sur place.',
-                'h2-why': 'L\'achat à l\'étranger est plus facile avec quelqu\'un sur place.',
-                'p-why-sub': 'Le Brésil est vaste et chaque région fonctionne différemment. Nous restons simples.',
-                'fact1-h3': 'Informations claires', 'fact1-p': 'Résumés simples, pas une pile de fichiers inexpliqués.',
-                'fact2-h3': 'Savoir-faire local', 'fact2-p': 'Accès, climat, sol et voisinage, expliqués pour vos objectifs.',
-                'fact3-h3': 'Votre langue', 'fact3-p': 'Communication en anglais, espagnol ou français, selon votre préférence.',
-                'fact4-h3': 'Soutien après l\'achat', 'fact4-p': 'Aide pour l\'étape suivante, des visites de site au début de votre projet.',
-                'h2-contact': 'Dites-nous ce que vous recherchez.',
-                'p-contact-sub': 'Partagez les détails et exigences de votre projet. Nous répondrons rapidement.',
-                'label-name': 'Nom', 'label-email': 'E-mail', 'label-message': 'Message',
-                'send-btn': 'Envoyer la demande', 'success-msg': 'Merci ! Votre demande a été envoyée.'
-            },
-            'es': {
-                'hero-h1': 'Tierras en Brasil, mapeadas y verificadas antes de que usted se comprometa.',
-                'hero-lead': 'Ayudamos a compradores internacionales a encontrar tierras rurales y para desarrollo en Brasil — con ubicación, límites y documentos claramente presentados.',
-                'hero-btn': 'Solicite una consulta',
-                'contact-btn': 'Contáctenos',
-                'h2-views': 'Cada propiedad viene con tres vistas.',
-                'p-views-sub': 'Antes de hablar con alguien, puede ver dónde está la tierra, cómo se sitúa en el mapa y exactamente dónde termina.',
-                'card1-h3': 'Ubicación general', 'card1-p': 'La costa y los pueblos alrededor de la tierra, con el área de la propiedad delineada.',
-                'card2-h3': 'Mapa del sitio', 'card2-p': 'Primer plano de la parcela entre el bosque, el río y las tierras vecinas.',
-                'card3-h3': 'Perímetro', 'card3-p': 'Puntos límite con la longitud medida de cada lado.',
-                'h2-process': 'Desde el primer mensaje hasta una decisión que usted comprenda.',
-                'p-process-sub': 'Un proceso corto y claro. Siempre sabrá qué viene después.',
-                'step1-h3': 'Cuéntenos su proyecto', 'step1-p': 'Granja, retiro, desarrollo o inversión — su presupuesto y región.',
-                'step2-h3': 'Reciba opciones', 'step2-p': 'Parcelas que encajen, cada una con ubicación, mapa y perímetro.',
-                'step3-h3': 'Verifique la tierra', 'step3-p': 'Documentos, límites y requisitos locales revisados con usted.',
-                'step4-h3': 'Decida con confianza', 'step4-p': 'Nos quedamos con usted durante la compra y los primeros pasos en el sitio.',
-                'h2-why': 'Comprar en el extranjero es más fácil con alguien en el lugar.',
-                'p-why-sub': 'Brasil es grande y cada región funciona de manera diferente. Lo mantenemos simple.',
-                'fact1-h3': 'Información clara', 'fact1-p': 'Resúmenes en lenguaje sencillo, no una pila de archivos inexplicables.',
-                'fact2-h3': 'Conocimiento local', 'fact2-p': 'Acceso, clima, suelo y tierras vecinas, explicados para sus objetivos.',
-                'fact3-h3': 'Su idioma', 'fact3-p': 'Comunicación en inglés, español o francés, según su preferencia.',
-                'fact4-h3': 'Soporte post-compra', 'fact4-p': 'Ayuda con el siguiente paso, desde visitas al sitio hasta el inicio de su proyecto.',
-                'h2-contact': 'Díganos qué está buscando.',
-                'p-contact-sub': 'Comparta los detalles y requisitos de su proyecto. Responderemos prontamente.',
-                'label-name': 'Nombre', 'label-email': 'Correo electrónico', 'label-message': 'Mensaje',
-                'send-btn': 'Enviar solicitud', 'success-msg': '¡Gracias! Su solicitud ha sido enviada.'
-            }
-        };
+        <div class="map-visual-card">
+          <div class="map-metric">~1.2 km</div>
+          <div class="map-metric-label">Distância Curta entre a Vila e o Empreendimento</div>
 
-        document.getElementById('language-selector').addEventListener('change', function(e) {
-            const lang = e.target.value;
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (translations[lang][key]) {
-                    el.textContent = translations[lang][key];
-                }
-            });
-            // Update placeholders if needed (optional)
-            if (lang === 'pt') {
-                document.getElementById('nombre').placeholder = 'Seu nome completo';
-                document.getElementById('mensaje').placeholder = 'Conte-nos sobre seu projeto...';
-            } else if (lang === 'fr') {
-                document.getElementById('nombre').placeholder = 'Votre nom complet';
-                document.getElementById('mensaje').placeholder = 'Décrivez votre projet...';
-            } else if (lang === 'es') {
-                document.getElementById('nombre').placeholder = 'Su nombre completo';
-                document.getElementById('mensaje').placeholder = 'Cuéntenos sobre su proyecto...';
-            } else {
-                document.getElementById('nombre').placeholder = 'Your full name';
-                document.getElementById('mensaje').placeholder = 'Tell us about your project...';
-            }
-        });
+          <div class="map-pins">
+            <div class="pin-node">
+              <i class="fa-solid fa-church"></i>
+              <span>Vila Pedra Rasa</span>
+            </div>
+            <div class="pin-node">
+              <i class="fa-solid fa-map-pin"></i>
+              <span>Empreendimento</span>
+            </div>
+          </div>
 
-        // Scroll Animation Logic with Intersecting Observer
-        const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -50px 0px' };
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 1.5rem;">
+            Percurso rápido de acesso terrestre e fluvial, conectando a comunidade tradicional ao polo de cultura, comércio e arte.
+          </p>
+        </div>
+      </div>
+    </section>
 
-        document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right').forEach(s => observer.observe(s));
+    <!-- STATUS DO SITE -->
+    <section id="projeto">
+      <div class="status-banner">
+        <h3>🚀 Estamos Construindo o Site Oficial!</h3>
+        <p>Esta página interativa é uma demonstração do design system em desenvolvimento para o projeto Pedra Rasa & Camamu. Com interface totalmente adaptada para modo claro e escuro, navegação fluida e galerias imersivas, o portal oficial trará todas as novidades sobre o empreendimento.</p>
+        <div style="display: flex; justify-content: center; gap: 1rem;">
+          <span class="badge" style="background: var(--bg-card); border: 1px solid var(--border-accent); padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600; color: var(--accent-light);">
+            <i class="fa-solid fa-code"></i> Em Desenvolvimento Ativo
+          </span>
+          <span class="badge" style="background: var(--bg-card); border: 1px solid var(--border-accent); padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600; color: var(--accent-light);">
+            <i class="fa-solid fa-palette"></i> Design System Otimizado
+          </span>
+        </div>
+      </div>
+    </section>
 
-        // Header Sticky Effect on Scroll
-        window.addEventListener('scroll', () => {
-            document.querySelector('header').classList.toggle('scrolled', window.scrollY > 50);
-        });
+    <!-- GALERIA DA REGIAO, CULTURA, ARTE E COMERCIO -->
+    <section id="galeria">
+      <h2 class="section-title">Galeria da Região & Cultura</h2>
+      <p class="section-subtitle">Imagens inspiradoras da Bahia, Camamu, da Vila e dos projetos de cultura, arte e comércio</p>
 
-        // Carousel Navigation Logic
-        (function(){
-            const c = document.querySelector('.car');
-            const t = c.querySelector('.track');
-            const d = c.querySelectorAll('.dots button');
-            let i = 0;
-            const n = 9;
+      <div class="gallery-filters">
+        <button class="filter-btn active" onclick="filterGallery('all')">Todos</button>
+        <button class="filter-btn" onclick="filterGallery('camamu')">Camamu & Paisagens</button>
+        <button class="filter-btn" onclick="filterGallery('vila')">Vila Pedra Rasa</button>
+        <button class="filter-btn" onclick="filterGallery('cultura')">Cultura & Arte</button>
+        <button class="filter-btn" onclick="filterGallery('comercio')">Comércio & Projeto</button>
+      </div>
 
-            window.go = function(k){
-                i = (i + k + n) % n;
-                t.style.transform = `translateX(${-100 * i}%)`;
-                d.forEach((b, j) => b.setAttribute('aria-current', j === i ? 'true' : 'false'));
-            };
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Item 1 -->
+        <div class="gallery-card" data-category="camamu">
+          <div class="gallery-img-wrap">
+            <span class="gallery-badge">Camamu</span>
+            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=800&auto=format&fit=crop" alt="Baía de Camamu">
+          </div>
+          <div class="gallery-content">
+            <h3>Baía de Camamu e Águas Cristalinas</h3>
+            <p>Terceira maior baía navegável do Brasil, cercada por manguezais preservados e praias paradisíacas.</p>
+          </div>
+        </div>
 
-            c.querySelector('.prev').onclick = () => go(-1);
-            c.querySelector('.next').onclick = () => go(1);
-            d.forEach((b, j) => b.onclick = () => go(j - i));
-        })();
+        <!-- Item 2 -->
+        <div class="gallery-card" data-category="vila">
+          <div class="gallery-img-wrap">
+            <span class="gallery-badge">Vila Pedra Rasa</span>
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800&auto=format&fit=crop" alt="Vila e Igreja de Pedra Rasa">
+          </div>
+          <div class="gallery-content">
+            <h3>Arquitetura Tradicional e Aconchego</h3>
+            <p>A charmosa Vila Pedra Rasa mantendo viva a história, a tranquilidade e a proximidade com a natureza baiana.</p>
+          </div>
+        </div>
 
-        // Contact Form Submission with reCAPTCHA
-        function enviarFormulario() {
-            const f = document.getElementById('form-consulta');
-            const b = document.getElementById('btn');
-            if(!f.checkValidity()){ f.reportValidity(); return; }
+        <!-- Item 3 -->
+        <div class="gallery-card" data-category="cultura">
+          <div class="gallery-img-wrap">
+            <span class="gallery-badge">Cultura & Arte</span>
+            <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=800&auto=format&fit=crop" alt="Arte e Artesanato Baiano">
+          </div>
+          <div class="gallery-content">
+            <h3>Artesanato e Expressão Cultural</h3>
+            <p>Valorização das raízes locais através de oficinas de arte, cerâmica e valorização dos mestres artesãos da região.</p>
+          </div>
+        </div>
 
-            b.disabled = true;
-            b.innerText = "Processing...";
+        <!-- Item 4 -->
+        <div class="gallery-card" data-category="comercio">
+          <div class="gallery-img-wrap">
+            <span class="gallery-badge">Comércio Local</span>
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=800&auto=format&fit=crop" alt="Comércio Sustentável">
+          </div>
+          <div class="gallery-content">
+            <h3>Polo Comercial Integrado</h3>
+            <p>Espaços dedicados ao comércio sustentável, gastronomia típica e economia criativa impulsionando o empreendimento.</p>
+          </div>
+        </div>
 
-            grecaptcha.ready(function(){
-                grecaptcha.execute('6Le0sZksAAAAAN3J6ouJr80iWV5FTGbw1nBLxYXF', {action: 'submit'}).then(function(token){
-                    document.getElementById('g-recaptcha-response').value = token;
-                    fetch('https://script.google.com/macros/s/AKfycbwZu-Y1sEWtRT65PB57EXzt02TF3ALJSvw_9uFPAxAc4xx1GUsHr7t8PTJ4Onha3c8p/exec', {
-                        method: 'POST',
-                        body: new FormData(f)
-                    })
-                    .then(response => {
-                        if (response.ok) {
-                            document.getElementById('ok').style.display = 'block';
-                            f.reset();
-                        } else {
-                            alert('Something went wrong. Please try again later.');
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error:', error);
-                        alert('Could not connect to the server. Please check your internet connection.');
-                    })
-                    .finally(() => {
-                        b.disabled = false;
-                        const lang = document.getElementById('language-selector').value;
-                        b.innerText = translations[lang]['send-btn'];
-                    });
-                });
-            });
-        }
-    </script>
+        <!-- Item 5 -->
+        <div class="gallery-card" data-category="camamu">
+          <div class="gallery-img-wrap">
+            <span class="gallery-badge">Bahia</span>
+            <img src="https://images.unsplash.com/photo-1512553706432-3a0f2c457917?q=80&w=800&auto=format&fit=crop" alt="Pôr do Sol na Bahia">
+          </div>
+          <div class="gallery-content">
+            <h3>Entardecer Mágico na Costa</h3>
+            <p>Cores vibrantes que refletem nas águas calmas da região, proporcionando uma qualidade de vida incomparável.</p>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="gallery-card" data-category="cultura">
+          <div class="gallery-img-wrap">
+            <span class="gallery-badge">Cultura</span>
+            <img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?q=80&w=800&auto=format&fit=crop" alt="Oficinas de Arte">
+          </div>
+          <div class="gallery-content">
+            <h3>Projetos Comunitários de Arte</h3>
+            <p>Iniciativas que envolvem jovens e moradores em projetos culturais, música, pintura e preservação ambiental.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Empreendimento Pedra Rasa & Camamu. Todos os direitos reservados. | Site Oficial em Construção</p>
+</footer>
+
+<script>
+  // Theme Toggle Logic
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  const root = document.documentElement;
+
+  // Check saved theme or system preference
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme) {
+    root.setAttribute('data-theme', savedTheme);
+    updateIcon(savedTheme);
+  }
+
+  themeToggle.addEventListener('click', () => {
+    const currentTheme = root.getAttribute('data-theme');
+    let newTheme = 'dark';
+    if (currentTheme === 'dark') {
+      newTheme = 'light';
+    } else if (currentTheme === 'light') {
+      newTheme = 'dark';
+    } else {
+      // System default fallback check
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      newTheme = prefersDark ? 'light' : 'dark';
+    }
+
+    root.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    updateIcon(newTheme);
+  });
+
+  function updateIcon(theme) {
+    if (theme === 'dark') {
+      themeIcon.className = 'fa-solid fa-moon';
+    } else {
+      themeIcon.className = 'fa-solid fa-sun';
+    }
+  }
+
+  // Gallery Filter Logic
+  function filterGallery(category) {
+    const buttons = document.querySelectorAll('.filter-btn');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+
+    const cards = document.querySelectorAll('.gallery-card');
+    cards.forEach(card => {
+      if (category === 'all' || card.getAttribute('data-category') === category) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+
 </body>
 </html>
