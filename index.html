@@ -4,13 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>Camamu Baía & Empreendimento Pedra Rasa</title>
+<title>Lands In Brazil — Baía de Camamu & Vila Pedra Rasa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-  /* Layout concept: Editorial warm tropical dark mode with clear glowing accents */
   :root {
     --bg-primary: #0f1410;
     --bg-secondary: #17201a;
@@ -114,7 +113,7 @@
     color: var(--accent-light);
     display: flex;
     align-items: center;
-    gap: 0.5r em;
+    gap: 0.5rem;
   }
 
   .nav-links {
@@ -155,7 +154,49 @@
   }
 
   .hero {
-    padding: 5rem 1rem 3rem;
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 1rem 4rem;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 70vh;
+  }
+
+  .hero-img-carousel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+  }
+  .carousel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+  }
+  .carousel-slide.active {
+    opacity: 0.65;
+  }
+  .carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.55) contrast(1.1);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 2rem 1rem;
     text-align: center;
     max-width: 900px;
     margin: 0 auto;
@@ -329,30 +370,30 @@
     background: var(--bg-card);
     border-radius: 12px;
     border: 1px solid var(--border-color);
-    padding: 2rem;
+    padding: 1.5rem;
     text-align: center;
     position: relative;
     overflow: hidden;
   }
 
   .map-metric {
-    font-size: 3rem;
+    font-size: 2.5rem;
     font-family: var(--font-heading);
     color: var(--accent-light);
     font-weight: 700;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.3rem;
   }
 
   .map-metric-label {
-    font-size: 1.1rem;
+    font-size: 1rem;
     font-weight: 600;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
   }
 
   .map-pins {
     display: flex;
     justify-content: space-around;
-    margin: 2rem 0;
+    margin: 1.5rem 0;
     position: relative;
   }
 
@@ -370,7 +411,7 @@
   .pin-node {
     background: var(--bg-secondary);
     border: 2px solid var(--accent);
-    padding: 0.8rem 1.2rem;
+    padding: 0.8rem 1rem;
     border-radius: 8px;
     position: relative;
     z-index: 2;
@@ -387,6 +428,20 @@
   .pin-node span {
     font-size: 0.85rem;
     font-weight: 600;
+  }
+
+  .interactive-map-container {
+    margin-top: 1.5rem;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    height: 250px;
+  }
+
+  .interactive-map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
   }
 
   /* Gallery Grid */
@@ -520,12 +575,12 @@
 
 <header>
   <div class="logo">
-    <i class="fa-solid fa-compass-drafting"></i> Pedra Rasa & Camamu
+    <i class="fa-solid fa-tree"></i> Lands In Brazil
   </div>
   <div class="nav-links">
     <a href="#distancia">Distância & Localização</a>
-    <a href="#galeria">Galeria & Cultura</a>
-    <a href="#projeto">O Site do Empreendimento</a>
+    <a href="#galeria">Galeria & Região</a>
+    <a href="#projeto">Nosso Espaço</a>
     <button class="theme-toggle" id="themeToggle" aria-label="Alternar Tema">
       <i class="fa-solid fa-moon" id="themeIcon"></i>
     </button>
@@ -534,18 +589,32 @@
 
 <main>
   <section class="hero">
-    <div class="hero-badge">
-      <i class="fa-solid fa-location-dot"></i> Baía de Camamu — Bahia
+    <div class="hero-img-carousel">
+      <!-- Fotos reais de paisagens da Bahia e Baía de Camamu -->
+      <div class="carousel-slide active">
+        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop" alt="Baía de Camamu">
+      </div>
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop" alt="Praia da Bahia">
+      </div>
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1512553706432-3a0f2c457917?q=80&w=1200&auto=format&fit=crop" alt="Litoral Baiano e Coqueirais">
+      </div>
     </div>
-    <h1>Empreendimento Pedra Rasa & Vila Histórica</h1>
-    <p>Conectando o charme rústico da Vila Pedra Rasa e sua Igreja de referência ao novo marco de cultura, arte, comércio e desenvolvimento sustentável na deslumbrante região de Camamu.</p>
-    <div class="cta-group">
-      <a href="#distancia" class="btn btn-primary">
-        <i class="fa-solid fa-map-location-dot"></i> Ver Mapa e Distância
-      </a>
-      <a href="#galeria" class="btn btn-secondary">
-        <i class="fa-solid fa-images"></i> Explorar Galeria Visual
-      </a>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fa-solid fa-location-dot"></i> Baía de Camamu & Vila Pedra Rasa — Bahia
+      </div>
+      <h1>Lands In Brazil: Exclusividade e Conexão na Costa Baiana</h1>
+      <p>Desenvolvimento imobiliário sustentável conectando o charme histórico da Vila Pedra Rasa ao Nosso Espaço exclusivo de cultura, arte e comércio local.</p>
+      <div class="cta-group">
+        <a href="#distancia" class="btn btn-primary">
+          <i class="fa-solid fa-map-location-dot"></i> Ver Mapa e Distância
+        </a>
+        <a href="#galeria" class="btn btn-secondary">
+          <i class="fa-solid fa-images"></i> Conhecer Comércios & Região
+        </a>
+      </div>
     </div>
   </section>
 
@@ -553,12 +622,12 @@
     <!-- MAPA E DISTANCIA -->
     <section id="distancia">
       <h2 class="section-title">Localização & Distância</h2>
-      <p class="section-subtitle">Acesso estratégico entre a tradicional Vila Pedra Rasa e o novo Empreendimento</p>
+      <p class="section-subtitle">Acesso estratégico entre a tradicional Vila Pedra Rasa e o Nosso Espaço</p>
 
       <div class="distance-grid">
         <div class="distance-info">
-          <h3>Conexão Estratégica na Costa Baiana</h3>
-          <p>O empreendimento está situado em uma localização privilegiada na região de Camamu (14°02'31.0"S 39°03'37.0"W), estando a poucos minutos da acolhedora <strong>Vila Pedra Rasa</strong> e sua histórica igreja de referência.</p>
+          <h3>Conexão Estratégica na Baía de Camamu</h3>
+          <p>O Nosso Espaço está situado em uma localização privilegiada na região de Camamu (14°02'31.0"S 39°03'37.0"W), estando a poucos minutos da acolhedora <strong>Vila Pedra Rasa</strong> e sua histórica igreja de referência.</p>
 
           <div class="route-steps">
             <div class="route-step">
@@ -578,7 +647,7 @@
             <div class="route-step">
               <div class="route-icon"><i class="fa-solid fa-building-flag"></i></div>
               <div class="route-details">
-                <h4>Destino: Empreendimento Pedra Rasa</h4>
+                <h4>Destino: Nosso Espaço (Lands In Brazil)</h4>
                 <span>Coordenadas exatas (-14.041953, -39.060267)</span>
               </div>
             </div>
@@ -586,7 +655,7 @@
 
           <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
             <a href="https://www.google.com/maps/place/14%C2%B002'31.0%22S+39%C2%B003'37.0%22W/@-14.041953,-39.060267,17z" target="_blank" class="btn btn-secondary" style="font-size: 0.9rem; padding: 0.6rem 1.2rem;">
-              <i class="fa-solid fa-external-link-alt"></i> Abrir Empreendimento no Maps
+              <i class="fa-solid fa-external-link-alt"></i> Abrir Nosso Espaço no Maps
             </a>
             <a href="https://www.google.com/maps/place/Pedra+Rasa/@-14.0354436,-39.0671723,16.58z" target="_blank" class="btn btn-secondary" style="font-size: 0.9rem; padding: 0.6rem 1.2rem;">
               <i class="fa-solid fa-external-link-alt"></i> Abrir Vila Pedra Rasa no Maps
@@ -596,7 +665,7 @@
 
         <div class="map-visual-card">
           <div class="map-metric">~1.2 km</div>
-          <div class="map-metric-label">Distância Curta entre a Vila e o Empreendimento</div>
+          <div class="map-metric-label">Distância Curta entre a Vila e Nosso Espaço</div>
 
           <div class="map-pins">
             <div class="pin-node">
@@ -605,116 +674,111 @@
             </div>
             <div class="pin-node">
               <i class="fa-solid fa-map-pin"></i>
-              <span>Empreendimento</span>
+              <span>Nosso Espaço</span>
             </div>
           </div>
 
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 1.5rem;">
-            Percurso rápido de acesso terrestre e fluvial, conectando a comunidade tradicional ao polo de cultura, comércio e arte.
-          </p>
+          <!-- Mapa real embutido do Google Maps nas coordenadas de Camamu/Pedra Rasa -->
+          <div class="interactive-map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.85!2d-39.060267!3d-14.041953!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTTCsDAyJzMxLjAiUyAzOcKwMDMnMzcuMCJX!5e0!3m2!1spt-BR!2sbr!4v1700000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa da Região de Camamu e Pedra Rasa"></iframe>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- STATUS DO SITE -->
+    <!-- STATUS DO SITE / NOSSO ESPAÇO -->
     <section id="projeto">
       <div class="status-banner">
-        <h3>🚀 Estamos Construindo o Site Oficial!</h3>
-        <p>Esta página interativa é uma demonstração do design system em desenvolvimento para o projeto Pedra Rasa & Camamu. Com interface totalmente adaptada para modo claro e escuro, navegação fluida e galerias imersivas, o portal oficial trará todas as novidades sobre o empreendimento.</p>
-        <div style="display: flex; justify-content: center; gap: 1rem;">
+        <h3>🌱 Nosso Espaço: O Futuro da Região</h3>
+        <p>Conectando investimentos sustentáveis, comércio local e projetos de arte e cultura que valorizam a identidade de Camamu e da Vila Pedra Rasa.</p>
+        <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
           <span class="badge" style="background: var(--bg-card); border: 1px solid var(--border-accent); padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600; color: var(--accent-light);">
-            <i class="fa-solid fa-code"></i> Em Desenvolvimento Ativo
+            <i class="fa-solid fa-store"></i> Comércio Local Integrado
           </span>
           <span class="badge" style="background: var(--bg-card); border: 1px solid var(--border-accent); padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600; color: var(--accent-light);">
-            <i class="fa-solid fa-palette"></i> Design System Otimizado
+            <i class="fa-solid fa-palette"></i> Projetos de Arte & Cultura
           </span>
         </div>
       </div>
     </section>
 
-    <!-- GALERIA DA REGIAO, CULTURA, ARTE E COMERCIO -->
+    <!-- GALERIA DE COMÉRCIOS, PROJETOS E REGIÃO -->
     <section id="galeria">
-      <h2 class="section-title">Galeria da Região & Cultura</h2>
-      <p class="section-subtitle">Imagens inspiradoras da Bahia, Camamu, da Vila e dos projetos de cultura, arte e comércio</p>
+      <h2 class="section-title">Comércios, Projetos & Região</h2>
+      <p class="section-subtitle">Conheça iniciativas reais, comércios locais e a beleza natural de Camamu e Vila Pedra Rasa</p>
 
       <div class="gallery-filters">
         <button class="filter-btn active" onclick="filterGallery('all')">Todos</button>
         <button class="filter-btn" onclick="filterGallery('camamu')">Camamu & Paisagens</button>
+        <button class="filter-btn" onclick="filterGallery('comercio')">Comércio & Serviços</button>
+        <button class="filter-btn" onclick="filterGallery('cultura')">Arte & Cultura</button>
         <button class="filter-btn" onclick="filterGallery('vila')">Vila Pedra Rasa</button>
-        <button class="filter-btn" onclick="filterGallery('cultura')">Cultura & Arte</button>
-        <button class="filter-btn" onclick="filterGallery('comercio')">Comércio & Projeto</button>
       </div>
 
       <div class="gallery-grid" id="galleryGrid">
-        <!-- Item 1 -->
         <div class="gallery-card" data-category="camamu">
           <div class="gallery-img-wrap">
             <span class="gallery-badge">Camamu</span>
-            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=800&auto=format&fit=crop" alt="Baía de Camamu">
+            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=800&auto=format&fit=crop" alt="Baía de Camamu e Ilhas">
           </div>
           <div class="gallery-content">
-            <h3>Baía de Camamu e Águas Cristalinas</h3>
-            <p>Terceira maior baía navegável do Brasil, cercada por manguezais preservados e praias paradisíacas.</p>
+            <h3>Passeios Náuticos e Marina</h3>
+            <p>A Baía de Camamu é ponto de partida para embarcações rumo a Barra Grande, Maraú e ilhas paradisíacas, fomentando o turismo e comércio náutico.</p>
           </div>
         </div>
 
-        <!-- Item 2 -->
-        <div class="gallery-card" data-category="vila">
-          <div class="gallery-img-wrap">
-            <span class="gallery-badge">Vila Pedra Rasa</span>
-            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800&auto=format&fit=crop" alt="Vila e Igreja de Pedra Rasa">
-          </div>
-          <div class="gallery-content">
-            <h3>Arquitetura Tradicional e Aconchego</h3>
-            <p>A charmosa Vila Pedra Rasa mantendo viva a história, a tranquilidade e a proximidade com a natureza baiana.</p>
-          </div>
-        </div>
-
-        <!-- Item 3 -->
-        <div class="gallery-card" data-category="cultura">
-          <div class="gallery-img-wrap">
-            <span class="gallery-badge">Cultura & Arte</span>
-            <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=800&auto=format&fit=crop" alt="Arte e Artesanato Baiano">
-          </div>
-          <div class="gallery-content">
-            <h3>Artesanato e Expressão Cultural</h3>
-            <p>Valorização das raízes locais através de oficinas de arte, cerâmica e valorização dos mestres artesãos da região.</p>
-          </div>
-        </div>
-
-        <!-- Item 4 -->
         <div class="gallery-card" data-category="comercio">
           <div class="gallery-img-wrap">
             <span class="gallery-badge">Comércio Local</span>
-            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=800&auto=format&fit=crop" alt="Comércio Sustentável">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=800&auto=format&fit=crop" alt="Mercado Municipal">
           </div>
           <div class="gallery-content">
-            <h3>Polo Comercial Integrado</h3>
-            <p>Espaços dedicados ao comércio sustentável, gastronomia típica e economia criativa impulsionando o empreendimento.</p>
+            <h3>Feira Livre e Mercado Municipal de Camamu</h3>
+            <p>Tradição no comércio de frutos do mar frescos, farinha de mandioca artesanal e produtos orgânicos da agricultura familiar da região.</p>
           </div>
         </div>
 
-        <!-- Item 5 -->
-        <div class="gallery-card" data-category="camamu">
-          <div class="gallery-img-wrap">
-            <span class="gallery-badge">Bahia</span>
-            <img src="https://images.unsplash.com/photo-1512553706432-3a0f2c457917?q=80&w=800&auto=format&fit=crop" alt="Pôr do Sol na Bahia">
-          </div>
-          <div class="gallery-content">
-            <h3>Entardecer Mágico na Costa</h3>
-            <p>Cores vibrantes que refletem nas águas calmas da região, proporcionando uma qualidade de vida incomparável.</p>
-          </div>
-        </div>
-
-        <!-- Item 6 -->
         <div class="gallery-card" data-category="cultura">
           <div class="gallery-img-wrap">
-            <span class="gallery-badge">Cultura</span>
-            <img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?q=80&w=800&auto=format&fit=crop" alt="Oficinas de Arte">
+            <span class="gallery-badge">Arte & Cultura</span>
+            <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=800&auto=format&fit=crop" alt="Artesanato Baiano">
           </div>
           <div class="gallery-content">
-            <h3>Projetos Comunitários de Arte</h3>
-            <p>Iniciativas que envolvem jovens e moradores em projetos culturais, música, pintura e preservação ambiental.</p>
+            <h3>Artesanato e Associação Cultural</h3>
+            <p>Projetos de valorização dos artesãos locais, trabalhos em cerâmica, piaçava e tramas que contam a história da Bahia.</p>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="vila">
+          <div class="gallery-img-wrap">
+            <span class="gallery-badge">Vila Pedra Rasa</span>
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800&auto=format&fit=crop" alt="Igreja de Pedra Rasa">
+          </div>
+          <div class="gallery-content">
+            <h3>Igreja e Praça da Vila Pedra Rasa</h3>
+            <p>Ponto histórico de encontro da comunidade, mantendo a arquitetura rústica e o acolhimento característico do recôncavo baiano.</p>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="comercio">
+          <div class="gallery-img-wrap">
+            <span class="gallery-badge">Gastronomia</span>
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop" alt="Culinária Baiana">
+          </div>
+          <div class="gallery-content">
+            <h3>Restaurantes e Culinária Típica</h3>
+            <p>Estabelecimentos locais que valorizam a culinária baiana com frutos do mar, azeite de dendê e temperos da terra.</p>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="cultura">
+          <div class="gallery-img-wrap">
+            <span class="gallery-badge">Projetos Sociais</span>
+            <img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?q=80&w=800&auto=format&fit=crop" alt="Projetos Culturais">
+          </div>
+          <div class="gallery-content">
+            <h3>Oficinas de Música e Capoeira</h3>
+            <p>Iniciativas culturais voltadas para a juventude da região, preservando o patrimônio imaterial e fomentando a arte local.</p>
           </div>
         </div>
       </div>
@@ -723,16 +787,14 @@
 </main>
 
 <footer>
-  <p>&copy; 2026 Empreendimento Pedra Rasa & Camamu. Todos os direitos reservados. | Site Oficial em Construção</p>
+  <p>&copy; 2026 Lands In Brazil — Todos os direitos reservados. | Desenvolvido com excelência para a região de Camamu e Vila Pedra Rasa.</p>
 </footer>
 
 <script>
-  // Theme Toggle Logic
   const themeToggle = document.getElementById('themeToggle');
   const themeIcon = document.getElementById('themeIcon');
   const root = document.documentElement;
 
-  // Check saved theme or system preference
   const savedTheme = localStorage.getItem('theme');
   if (savedTheme) {
     root.setAttribute('data-theme', savedTheme);
@@ -747,7 +809,6 @@
     } else if (currentTheme === 'light') {
       newTheme = 'dark';
     } else {
-      // System default fallback check
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       newTheme = prefersDark ? 'light' : 'dark';
     }
@@ -765,7 +826,6 @@
     }
   }
 
-  // Gallery Filter Logic
   function filterGallery(category) {
     const buttons = document.querySelectorAll('.filter-btn');
     buttons.forEach(btn => btn.classList.remove('active'));
@@ -779,6 +839,21 @@
         card.style.display = 'none';
       }
     });
+  }
+
+  const carouselSlides = document.querySelectorAll('.carousel-slide');
+  let currentSlide = 0;
+  const slideInterval = setInterval(nextSlide, 5000);
+
+  function nextSlide() {
+    carouselSlides[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + 1) % carouselSlides.length;
+    carouselSlides[currentSlide].classList.add('active');
+  }
+
+  if (carouselSlides.length > 0) {
+    carouselSlides[currentSlide].classList.add('output').classList.add('active'); // fallback
+    carouselSlides[currentSlide].classList.add('active');
   }
 </script>
 
